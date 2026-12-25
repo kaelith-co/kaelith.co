@@ -27,13 +27,13 @@
     const linkList = nav.querySelector('.nav__links');
     if (linkList) {
       const links = Array.from(linkList.querySelectorAll('a[href]'));
-      const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+      const pageKey = pathname => { const clean = pathname.replace(/\/+$/, ''); const last = clean.split('/').pop() || ''; return (!last || last === 'kaelith.co') ? 'index' : last.replace(/\.html$/, ''); };\n      const currentPath = pageKey(window.location.pathname);
       let activeLink = links.find(link => {
-        const target = new URL(link.href, window.location.href).pathname.split('/').pop() || 'index.html';
+        const target = pageKey(new URL(link.href, window.location.href).pathname);
         return target === currentPath;
       });
       links.forEach(link => {
-        const target = new URL(link.href, window.location.href).pathname.split('/').pop() || 'index.html';
+        const target = new URL(link.href, window.location.href).pathname.split('/').pop() || '/kaelith.co/';
         const isCurrent = target === currentPath;
         if (isCurrent) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
@@ -564,9 +564,9 @@
     // Only allow simple, lowercase article slugs when building local URLs.
     function journalPath(slug) {
       if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-        return 'journal.html';
+        return '/kaelith.co/journal/';
       }
-      return `journal/${encodeURIComponent(slug)}.html`;
+      return `/kaelith.co/journal/${encodeURIComponent(slug)}/`;
     }
     const categories = cfg.journalCategories || [{ id: 'all', label: 'All Stories' }];
     const catLabels = Object.fromEntries(categories.map(c => [c.id, c.label]));
@@ -607,7 +607,7 @@
 
       // Back link
       const backLink = document.createElement('a');
-      backLink.href = 'journal.html';
+      backLink.href = '/kaelith.co/journal/';
       backLink.className = 'journal-back';
       backLink.innerHTML = '<span aria-hidden="true">←</span> All Stories';
       backLink.addEventListener('click', e => {
@@ -752,7 +752,7 @@
       cta.innerHTML =
         '<div><h2>Enjoyed the story behind the frame?</h2>' +
         '<p>Browse the full visual archive or reach out to book a session or remote color grading.</p></div>' +
-        '<a href="query.html" class="btn btn--primary">Send an Enquiry <span class="btn__arrow" aria-hidden="true">→</span></a>';
+        '<a href="/kaelith.co/contact/" class="btn btn--primary">Send an Enquiry <span class="btn__arrow" aria-hidden="true">→</span></a>';
       journalArticleBody.appendChild(cta);
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
