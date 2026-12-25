@@ -452,4 +452,374 @@
       }
     });
   }
+
+  // ── 8. Journal Page Dynamic Rendering & Article Reader ──────────────────
+  const journalIndexView = document.getElementById('journalIndexView');
+  const journalArticleView = document.getElementById('journalArticleView');
+  const journalFeatured = document.getElementById('journalFeatured');
+  const journalGrid = document.getElementById('journalGrid');
+  const journalFilterBar = document.getElementById('journalFilterBar');
+  const journalCount = document.getElementById('journalCount');
+  const journalArticleBody = document.getElementById('journalArticleBody');
+
+  if (journalIndexView && journalArticleView && window.KAELITH && Array.isArray(window.KAELITH.journalPosts)) {
+    const cfg = window.KAELITH;
+    const posts = cfg.journalPosts;
+    const categories = cfg.journalCategories || [{ id: 'all', label: 'All Stories' }];
+    const catLabels = Object.fromEntries(categories.map(c => [c.id, c.label]));
+    const defaultTitle = document.title;
+
+    function createMetaRow(post) {
+      const meta = document.createElement('div');
+      meta.className = 'journal-meta';
+      meta.innerHTML =
+        `<span>${post.categoryLabel}</span>` +
+        `<span class="journal-meta__sep" aria-hidden="true">·</span>` +
+        `<span class="journal-meta__muted">${post.dateDisplay}</span>` +
+        `<span class="journal-meta__sep" aria-hidden="true">·</span>` +
+        `<span class="journal-meta__muted">${post.readTime}</span>`;
+      return meta;
+    }
+
+    function openPost(slug, pushState = true) {
+      const idx = posts.findIndex(p => p.slug === slug);
+      if (idx === -1) {
+        showIndex(pushState);
+        return;
+      }
+      const post = posts[idx];
+      if (pushState) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('post', post.slug);
+        window.history.pushState({ post: post.slug }, '', url);
+      }
+
+      document.title = `${post.title} — Kaelith Journal`;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', post.subtitle);
+
+      journalIndexView.hidden = true;
+      journalArticleView.hidden = false;
+      journalArticleBody.innerHTML = '';
+
+      // Back link
+      const backLink = document.createElement('a');
+      backLink.href = 'journal.html';
+      backLink.className = 'journal-back';
+      backLink.innerHTML = '<span aria-hidden="true">←</span> All Stories';
+      backLink.addEventListener('click', e => {
+        e.preventDefault();
+        showIndex(true);
+      });
+      journalArticleBody.appendChild(backLink);
+
+      // Header
+      const header = document.createElement('header');
+      header.className = 'journal-article__header';
+      header.appendChild(createMetaRow(post));
+      const h1 = document.createElement('h1');
+      h1.className = 'journal-article__title';
+      h1.textContent = post.title;
+      const lead = document.createElement('p');
+      lead.className = 'journal-article__lead';
+      lead.textContent = post.subtitle;
+      header.appendChild(h1);
+      header.appendChild(lead);
+      journalArticleBody.appendChild(header);
+
+      // Hero image
+      const articleImages = [];
+      const heroWrap = document.createElement('figure');
+      heroWrap.className = 'journal-article__hero';
+      const heroImg = document.createElement('img');
+      heroImg.src = post.cover;
+      heroImg.alt = post.coverAlt || post.title;
+      heroWrap.appendChild(heroImg);
+      const heroIndex = articleImages.length;
+      articleImages.push({ src: post.cover, alt: post.coverAlt || post.title, caption: post.title, label: post.categoryLabel });
+      heroImg.addEventListener('click', () => openLightbox(articleImages, heroIndex, heroImg));
+      journalArticleBody.appendChild(heroWrap);
+
+      // Frame notes metadata strip
+      if (post.frameNotes) {
+        const dl = document.createElement('dl');
+        dl.className = 'journal-frame-notes';
+        [
+          ['Series', post.frameNotes.series],
+          ['Mood & Tone', post.frameNotes.mood],
+          ['Focus', post.frameNotes.focus],
+        ].forEach(([dtText, ddText]) => {
+          if (!ddText) return;
+          const wrap = document.createElement('div');
+          const dt = document.createElement('dt');
+          dt.textContent = dtText;
+          const dd = document.createElement('dd');
+          dd.textContent = ddText;
+          wrap.appendChild(dt);
+          wrap.appendChild(dd);
+          dl.appendChild(wrap);
+        });
+        journalArticleBody.appendChild(dl);
+      }
+
+      // Body blocks
+      const prose = document.createElement('div');
+      prose.className = 'journal-prose';
+      (post.content || []).forEach(block => {
+        if (block.type === 'p') {
+          const p = document.createElement('p');
+          p.textContent = block.text;
+          prose.appendChild(p);
+        } else if (block.type === 'h2') {
+          const h2 = document.createElement('h2');
+          h2.textContent = block.text;
+          prose.appendChild(h2);
+        } else if (block.type === 'quote') {
+          const bq = document.createElement('blockquote');
+          bq.className = 'journal-quote';
+          bq.textContent = block.text;
+          prose.appendChild(bq);
+        } else if (block.type === 'image') {
+          const fig = document.createElement('figure');
+          fig.className = 'journal-figure';
+          const img = document.createElement('img');
+          img.src = block.src;
+          img.alt = block.alt || '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          const imgIdx = articleImages.length;
+          articleImages.push({ src: block.src, alt: block.alt || '', caption: block.caption || '', label: post.title });
+          img.addEventListener('click', () => openLightbox(articleImages, imgIdx, img));
+          fig.appendChild(img);
+          if (block.caption) {
+            const cap = document.createElement('figcaption');
+            cap.textContent = block.caption;
+            fig.appendChild(cap);
+          }
+          prose.appendChild(fig);
+        } else if (block.type === 'note') {
+          const note = document.createElement('aside');
+          note.className = 'journal-note';
+          const nt = document.createElement('span');
+          nt.className = 'journal-note__title';
+          nt.textContent = block.title || 'Field Note';
+          const np = document.createElement('p');
+          np.textContent = block.text;
+          note.appendChild(nt);
+          note.appendChild(np);
+          prose.appendChild(note);
+        }
+      });
+      journalArticleBody.appendChild(prose);
+
+      // Prev / Next navigation
+      if (posts.length > 1) {
+        const prev = posts[(idx - 1 + posts.length) % posts.length];
+        const next = posts[(idx + 1) % posts.length];
+        const navWrap = document.createElement('nav');
+        navWrap.className = 'journal-nav-posts';
+        navWrap.setAttribute('aria-label', 'More stories');
+
+        const prevLink = document.createElement('a');
+        prevLink.href = `journal.html?post=${encodeURIComponent(prev.slug)}`;
+        prevLink.className = 'journal-nav-post';
+        prevLink.innerHTML = `<span>← Previous Story</span><strong>${prev.title}</strong>`;
+        prevLink.addEventListener('click', e => {
+          e.preventDefault();
+          openPost(prev.slug, true);
+        });
+
+        const nextLink = document.createElement('a');
+        nextLink.href = `journal.html?post=${encodeURIComponent(next.slug)}`;
+        nextLink.className = 'journal-nav-post journal-nav-post--next';
+        nextLink.innerHTML = `<span>Next Story →</span><strong>${next.title}</strong>`;
+        nextLink.addEventListener('click', e => {
+          e.preventDefault();
+          openPost(next.slug, true);
+        });
+
+        navWrap.appendChild(prevLink);
+        navWrap.appendChild(nextLink);
+        journalArticleBody.appendChild(navWrap);
+      }
+
+      // CTA band
+      const cta = document.createElement('div');
+      cta.className = 'gallery-cta-band';
+      cta.innerHTML =
+        '<div><h2>Enjoyed the story behind the frame?</h2>' +
+        '<p>Browse the full visual archive or reach out to book a session or remote color grading.</p></div>' +
+        '<a href="query.html" class="btn btn--primary">Send an Enquiry <span class="btn__arrow" aria-hidden="true">→</span></a>';
+      journalArticleBody.appendChild(cta);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showIndex(pushState = true) {
+      if (pushState) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('post');
+        window.history.pushState({}, '', url);
+      }
+      document.title = defaultTitle;
+      journalArticleView.hidden = true;
+      journalIndexView.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render featured story
+    const featured = posts.find(p => p.featured) || posts[0];
+    if (journalFeatured && featured) {
+      const card = document.createElement('article');
+      card.className = 'journal-featured';
+      const media = document.createElement('a');
+      media.href = `journal.html?post=${encodeURIComponent(featured.slug)}`;
+      media.className = 'journal-featured__media';
+      media.setAttribute('aria-label', `Read featured story: ${featured.title}`);
+      media.innerHTML = `<img src="${featured.cover}" alt="${featured.coverAlt || featured.title}" fetchpriority="high" />`;
+      media.addEventListener('click', e => {
+        e.preventDefault();
+        openPost(featured.slug, true);
+      });
+
+      const body = document.createElement('div');
+      body.className = 'journal-featured__body';
+      const label = document.createElement('span');
+      label.className = 'section-label';
+      label.textContent = 'Featured Story';
+      const h2 = document.createElement('h2');
+      h2.className = 'journal-featured__title';
+      h2.textContent = featured.title;
+      const sub = document.createElement('p');
+      sub.className = 'journal-featured__subtitle';
+      sub.textContent = featured.subtitle;
+      const readBtn = document.createElement('a');
+      readBtn.href = `journal.html?post=${encodeURIComponent(featured.slug)}`;
+      readBtn.className = 'btn btn--primary';
+      readBtn.style.alignSelf = 'flex-start';
+      readBtn.innerHTML = 'Read Story <span class="btn__arrow" aria-hidden="true">→</span>';
+      readBtn.addEventListener('click', e => {
+        e.preventDefault();
+        openPost(featured.slug, true);
+      });
+
+      body.appendChild(label);
+      body.appendChild(createMetaRow(featured));
+      body.appendChild(h2);
+      body.appendChild(sub);
+      body.appendChild(readBtn);
+      card.appendChild(media);
+      card.appendChild(body);
+      journalFeatured.appendChild(card);
+    }
+
+    // Render all stories grid
+    const cardEls = posts.map(post => {
+      const card = document.createElement('article');
+      card.className = 'journal-card';
+      card.dataset.cat = post.category;
+
+      const linkHandler = e => {
+        e.preventDefault();
+        openPost(post.slug, true);
+      };
+
+      const media = document.createElement('a');
+      media.href = `journal.html?post=${encodeURIComponent(post.slug)}`;
+      media.className = 'journal-card__media';
+      media.innerHTML = `<img src="${post.cover}" alt="${post.coverAlt || post.title}" loading="lazy" decoding="async" />`;
+      media.addEventListener('click', linkHandler);
+
+      const body = document.createElement('div');
+      body.className = 'journal-card__body';
+      const tag = document.createElement('span');
+      tag.className = 'journal-meta';
+      tag.textContent = post.categoryLabel;
+      const titleLink = document.createElement('a');
+      titleLink.href = `journal.html?post=${encodeURIComponent(post.slug)}`;
+      titleLink.addEventListener('click', linkHandler);
+      const h3 = document.createElement('h3');
+      h3.className = 'journal-card__title';
+      h3.textContent = post.title;
+      titleLink.appendChild(h3);
+      const excerpt = document.createElement('p');
+      excerpt.className = 'journal-card__excerpt';
+      excerpt.textContent = post.subtitle;
+
+      const footer = document.createElement('div');
+      footer.className = 'journal-card__footer';
+      const dateSpan = document.createElement('span');
+      dateSpan.textContent = post.readTime;
+      const readLink = document.createElement('a');
+      readLink.href = `journal.html?post=${encodeURIComponent(post.slug)}`;
+      readLink.className = 'journal-card__read';
+      readLink.textContent = 'Read →';
+      readLink.addEventListener('click', linkHandler);
+      footer.appendChild(dateSpan);
+      footer.appendChild(readLink);
+
+      body.appendChild(tag);
+      body.appendChild(titleLink);
+      body.appendChild(excerpt);
+      body.appendChild(footer);
+      card.appendChild(media);
+      card.appendChild(body);
+      if (journalGrid) journalGrid.appendChild(card);
+      return card;
+    });
+
+    function setJournalFilter(catId) {
+      if (journalFilterBar) {
+        journalFilterBar.querySelectorAll('.filter-btn').forEach(b => {
+          const isActive = b.dataset.cat === catId;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-selected', String(isActive));
+        });
+      }
+      let count = 0;
+      cardEls.forEach(el => {
+        const match = catId === 'all' || el.dataset.cat === catId;
+        el.hidden = !match;
+        if (match) count++;
+      });
+      if (journalCount) {
+        const noun = count === 1 ? 'story' : 'stories';
+        journalCount.textContent =
+          catId === 'all'
+            ? `Showing ${count} ${noun}`
+            : `${count} ${noun} in ${catLabels[catId] || catId}`;
+      }
+    }
+
+    if (journalFilterBar) {
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-btn' + (cat.id === 'all' ? ' active' : '');
+        btn.dataset.cat = cat.id;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(cat.id === 'all'));
+        btn.textContent = cat.label;
+        btn.addEventListener('click', () => setJournalFilter(cat.id));
+        journalFilterBar.appendChild(btn);
+      });
+    }
+
+    setJournalFilter('all');
+
+    // Handle initial ?post= URL parameter and browser back/forward
+    const initialPost = new URLSearchParams(window.location.search).get('post');
+    if (initialPost) {
+      openPost(initialPost, false);
+    }
+
+    window.addEventListener('popstate', () => {
+      const slug = new URLSearchParams(window.location.search).get('post');
+      if (slug) {
+        openPost(slug, false);
+      } else {
+        showIndex(false);
+      }
+    });
+  }
 })();

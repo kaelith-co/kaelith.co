@@ -216,4 +216,188 @@ window.KAELITH = {
       isNew: true,
     },
   ],
+
+  // ── Journal Categories & Stories ("Behind the Shot" Editorial Blog) ──────
+  // To add a new story: append an object to `journalPosts` below.
+  // Supported block types in `content`:
+  //   { type: "p", text: "..." }
+  //   { type: "h2", text: "..." }
+  //   { type: "quote", text: "..." }
+  //   { type: "image", src: "...", alt: "...", caption: "..." }
+  //   { type: "note", title: "...", text: "..." }
+  journalCategories: [
+    { id: "all", label: "All Stories" },
+    { id: "behind-the-shot", label: "Behind the Shot" },
+    { id: "color-and-light", label: "Color & Light" },
+    { id: "composition", label: "Composition" },
+    { id: "visual-notes", label: "Visual Notes" },
+  ],
+
+  journalPosts: [
+    {
+      slug: "between-silence-and-stillness",
+      title: "Between Silence & Stillness: Why Patience Makes the Frame",
+      subtitle: "How waiting ten extra minutes at the water's edge turned an ordinary dusk scene into the lead plate of Quiet Studies.",
+      category: "behind-the-shot",
+      categoryLabel: "Behind the Shot",
+      date: "2026-12-24",
+      dateDisplay: "December 24, 2026",
+      readTime: "4 min read",
+      featured: true,
+      cover: "assets/gallery/moored-boat-stillness.webp",
+      coverAlt: "Moored canopy boat resting beside a rope pier on calm pale water under warm rim light",
+      frameNotes: {
+        series: "Quiet Studies",
+        mood: "Restrained dusk warmth, silver-blue water",
+        focus: "Negative space, rim light & stillness",
+      },
+      content: [
+        {
+          type: "p",
+          text: "Most photographs are lost in the first thirty seconds of arriving at a location. We see something interesting, raise the camera, press the shutter, and move on. When I stood beside the rope pier watching the moored boat drift gently on pale evening water, the first few frames felt crowded — too much wind on the surface, too little warmth on the canopy.",
+        },
+        {
+          type: "h2",
+          text: "Let the scene settle before you shoot",
+        },
+        {
+          type: "p",
+          text: "Stillness is not the absence of movement; it is the moment when everything in the frame agrees on a tempo. As the sun dipped lower, the glare flattened out and a thin rim of warm light caught the edge of the boat. The ripples slowed into long, quiet horizontals. That ten-minute pause changed the story from documentation to atmosphere.",
+        },
+        {
+          type: "quote",
+          text: "A quiet photograph is rarely taken in a hurry. You have to let the light finish its sentence.",
+        },
+        {
+          type: "image",
+          src: "assets/gallery/water-ripple-silence.webp",
+          alt: "Single water droplet rising from concentric ripples across calm dusk-toned water",
+          caption: "Waiting for a single interruption — one droplet breaking an otherwise flat mirror.",
+        },
+        {
+          type: "h2",
+          text: "Building around negative space",
+        },
+        {
+          type: "p",
+          text: "In both frames, almost two-thirds of the image is empty water. It can feel risky to leave so much room unused, especially when social feeds reward tight, loud crops. Yet negative space gives the viewer somewhere to breathe. It slows the eye down and makes the smallest subject — a rope line, a concentric ripple — carry emotional weight.",
+        },
+        {
+          type: "note",
+          title: "Field Note · Try This Next Time",
+          text: "When you reach a location that catches your eye, wait five minutes before taking a serious frame. Notice where the shadows soften, where distractions leave the background, and what single element anchors the story.",
+        },
+      ],
+    },
+    {
+      slug: "restraint-in-color-grading",
+      title: "Why Restraint Makes Cinematic Color Grading Work",
+      subtitle: "Strong cinema rarely comes from pushing saturation. It comes from choosing two quiet tones and letting everything else step back.",
+      category: "color-and-light",
+      categoryLabel: "Color & Light",
+      date: "2026-12-18",
+      dateDisplay: "December 18, 2026",
+      readTime: "5 min read",
+      featured: false,
+      cover: "assets/gallery/egret-rusted-jetty.webp",
+      coverAlt: "Lone white egret perched at the corner of a weathered rust-orange iron jetty over deep teal water",
+      frameNotes: {
+        series: "Color & Light Study",
+        mood: "Rust-orange warmth against deep teal shadows",
+        focus: "Color separation & highlight roll-off",
+      },
+      content: [
+        {
+          type: "p",
+          text: "When people start color grading, the temptation is to treat every slider as a volume knob. More contrast, warmer highlights, heavier teal shadows, louder oranges. The result might pop on a phone screen for half a second, yet it almost always feels synthetic — like the grade is competing with the photograph instead of serving it.",
+        },
+        {
+          type: "h2",
+          text: "Find the colors already living in the frame",
+        },
+        {
+          type: "p",
+          text: "The white egret on the weathered jetty worked because the contrast was already there before editing began: oxidized rust iron meeting deep green-blue water. My job in post was not to invent a palette, only to quiet the distractions around it and nudge the water slightly deeper so the rust and the bird's feathers could separate naturally.",
+        },
+        {
+          type: "quote",
+          text: "If someone immediately notices your color grade before they feel the moment, you probably pushed it ten percent too far.",
+        },
+        {
+          type: "h2",
+          text: "Protect your whites and shadows",
+        },
+        {
+          type: "p",
+          text: "Cinematic depth lives in the transitions — how a bright feather rolls gently into light grey instead of clipping to harsh white, or how a shadow holds texture instead of collapsing into flat black. Keeping highlights soft and preserving a whisper of detail in the darks is what gives a digital file the calm feel of film.",
+        },
+        {
+          type: "image",
+          src: "assets/images/image1.webp",
+          alt: "Deep teal rippling river water surface texture",
+          caption: "Single-hue texture study: subtle luminance contrast carries the mood without competing colors.",
+        },
+        {
+          type: "note",
+          title: "Grading Habit · The 24-Hour Check",
+          text: "Finish your grade, step away, and look at the image again the next morning with fresh eyes. Most edits benefit from dialing opacity or saturation back by 15–25%.",
+        },
+      ],
+    },
+    {
+      slug: "reading-light-in-the-himalayas",
+      title: "Reading Light in the Himalayas: Backlight, Haze & Timing",
+      subtitle: "Mountain light moves quickly and rarely asks permission. Here is how to shape portraits and landscapes around golden-hour glare and valley haze.",
+      category: "composition",
+      categoryLabel: "Composition",
+      date: "2026-12-10",
+      dateDisplay: "December 10, 2026",
+      readTime: "4 min read",
+      featured: false,
+      cover: "assets/images/image10.webp",
+      coverAlt: "Misty Himalayan mountain ridges at dusk with a lone paraglider gliding across the sky",
+      frameNotes: {
+        series: "Kullu & Himachal Notes",
+        mood: "Layered atmospheric haze, golden edge light",
+        focus: "Backlight positioning & ridge layering",
+      },
+      content: [
+        {
+          type: "p",
+          text: "Shooting in Kullu and the surrounding valleys teaches you humility about light. Ridges swallow the sun earlier than your weather app promises, mist drifts across a frame in seconds, and midday contrast can feel unforgiving. Yet the exact same conditions that make mountain photography tricky also create its most memorable textures.",
+        },
+        {
+          type: "h2",
+          text: "Use haze as depth, not a flaw",
+        },
+        {
+          type: "p",
+          text: "Many photographers try to erase atmospheric haze with heavy clarity and dehaze sliders. In the Himalayas, haze is what separates one ridge from the next. Instead of flattening those layers back together, let the foreground stay grounded in deeper shadow while distant peaks fade into softer, cooler silhouettes.",
+        },
+        {
+          type: "image",
+          src: "assets/images/image4.webp",
+          alt: "Young woman in traditional Himachali shawl backlit by golden hour sun over mountains",
+          caption: "Golden-hour backlight turns edges of hair and fabric into a natural rim light.",
+        },
+        {
+          type: "h2",
+          text: "Expose for the feeling, not the meter",
+        },
+        {
+          type: "p",
+          text: "When placing a subject directly against late-afternoon sun, automatic exposure will either turn the mountains pure white or bury the portrait in mud. Metering slightly for the sky and letting shadows fall gracefully creates warm edge light while preserving the texture of woven shawls, clouds, and ridges behind them.",
+        },
+        {
+          type: "quote",
+          text: "You cannot control mountain weather — you can only position yourself where the light turns honest.",
+        },
+        {
+          type: "note",
+          title: "Kullu Shoot Timing",
+          text: "Because valley walls block low sun early, plan golden-hour portraits 30–45 minutes earlier than flat-land sunset times. Overcast ridges can also produce remarkably soft, painterly skin tones all afternoon.",
+        },
+      ],
+    },
+  ],
 };
