@@ -2872,3 +2872,31 @@ body.nav-open .nav__toggle {
   }
   header .nav__links a.nav__cta::after { display: none; }
 }
+
+
+/* Sliding desktop navigation indicator — follows the current page across visits */
+.nav__links { position: relative; }
+.nav__links a::after { display: none; }
+.nav__indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0);
+  transition: transform 520ms cubic-bezier(.22, 1, .36, 1),
+              width 520ms cubic-bezier(.22, 1, .36, 1),
+              opacity 180ms ease;
+  z-index: 2;
+}
+.nav--solid .nav__indicator,
+.nav.scrolled .nav__indicator { background: var(--gold-ink); }
+@media (max-width: 920px) {
+  .nav__indicator { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav__indicator { transition: none !important; }
+}
