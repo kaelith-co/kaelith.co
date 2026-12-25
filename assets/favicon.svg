@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kaelith monogram">
+  <rect width="64" height="64" fill="#1A1614" />
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#C9A96E" stroke-width="1.25" stroke-opacity="0.72" />
+  <text x="30" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="400" fill="#DEC48A" letter-spacing="-1">K</text>
+  <circle cx="46" cy="41" r="2.2" fill="#C9A96E" />
+</svg>

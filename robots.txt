@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaelith-co.github.io/kaelith.co/sitemap.xml

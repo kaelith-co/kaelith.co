@@ -1,103 +1,219 @@
-// ============================================================
-//  KAELITH — SITE CONFIGURATION
-//  Edit all content here. No need to touch HTML or JS.
-// ============================================================
+// ============================================================================
+//  KAELITH — SITE & ARCHIVE CONFIGURATION
+//  Single source of truth for copy, portfolio works, gallery archive,
+//  pricing, contact links, and EmailJS configuration.
+// ============================================================================
 
-const siteData = {
+window.KAELITH = {
+  brand: "Kaelith",
+  tagline: "Visuals in Motion",
+  location: "Kullu, Himachal",
+  siteUrl: "https://kaelith-co.github.io/kaelith.co/",
 
-  // ── HERO ────────────────────────────────────────────────────
-  title: "Kaelith",
-  subtitle: "Visuals in Motion",
-  heroBackground: "assets/images/hero.webp", // replace with your hero image
-
-  // ── WORK GRID IMAGES ────────────────────────────────────────
-  // To swap an image: drop the new file into assets/images/
-  // and update the filename below. Keep the name descriptive.
-  images: [
-    "assets/images/image1.webp",   // image1  – cinematic road
-    "assets/images/image2.webp",   // image2  – water texture
-    "assets/images/image3.webp",   // image3  – rain glass blur
-    "assets/images/image4.webp",   // image4  – human portrait
-    "assets/images/image5.webp",   // image5  – bike close-up
-    "assets/images/image6.webp",   // image6  – red flower
-    "assets/images/image7.webp",   // image7  – temple / architecture
-    "assets/images/image8.webp",   // image8  – building interior
-    "assets/images/image9.webp",   // image9  – sky / clouds
-    "assets/images/image10.webp",  // image10 – fog mountains
-    "assets/images/image11.webp",  // image11 – bird + mountain
-    "assets/images/image12.webp",  // image12 – black & white river
-  ],
-
-  // ── GRID CAPTIONS (must match image order above) ────────────
-  captions: [
-    "Some stories don't speak. They move.",   // image1
-    "Silence has a texture.",                  // image2
-    "Blurred, but never lost.",                // image3
-    "Faces carry untold timelines.",           // image4
-    "Every frame remembers.",                  // image5
-    "Nature doesn't rush.",                    // image6
-    "Stillness hides motion.",                 // image7
-    "Light bends. So do moments.",             // image8
-    "Between light and silence.",              // image9
-    "Some heights feel empty.",                // image10
-    "Focus isn't always sharp.",               // image11
-    "Stillness can be loud.",                  // image12
-  ],
-
-  // ── ALT TEXT for SEO / accessibility ────────────────────────
-  altText: [
-    "Cinematic road stretching into the horizon",
-    "Close-up water surface texture",
-    "Rain on glass creating a soft blur",
-    "Human portrait with natural lighting",
-    "Motorcycle wheel close-up detail",
-    "Single red flower in natural light",
-    "Temple architecture with geometric lines",
-    "Building interior with dramatic light",
-    "Open sky and cloud formations",
-    "Fog rolling over mountain landscape",
-    "Bird perched against a mountain backdrop",
-    "Black and white river flowing through rocks",
-  ],
-
-  // ── ABOUT ───────────────────────────────────────────────────
-  about: {
-    intro: "I don't just edit visuals. I shape moments into something you feel.",
-          // e.g. "12 April 2000"
-    location: "Kullu, Himachal",     // e.g. "Mumbai, India"
-    description: "Specialising in cinematic color grading and visual storytelling, I turn raw footage into emotional experiences. Every frame is a decision — light, tone, pacing — built to move people.",
-  },
-
-  // ── SERVICES ────────────────────────────────────────────────
-  services: [
-    {
-      icon: "◈",
-      title: "Color Grading",
-      description: "Every story has a color. I craft cinematic tones that define mood, maintain visual consistency, and give your footage an identity — warm nostalgia, cold tension, golden warmth, or whatever emotion lives inside your frame.",
-    },
-    {
-      icon: "▣",
-      title: "Cinematic Editing",
-      description: "Editing is invisible storytelling. I build rhythm through cuts, control emotion through pacing, and layer transitions that feel inevitable rather than decorative. The result: sequences that breathe.",
-    },
-    {
-      icon: "◉",
-      title: "Visual Storytelling",
-      description: "Before a single frame is cut, a visual language is built. I work from concept to final delivery — shaping the narrative arc, choosing visual metaphors, and making sure every element earns its place in the story.",
-    },
-  ],
-
-  // ── CONTACT ─────────────────────────────────────────────────
   contact: {
-    headline: "Let's create something timeless.",
-    instagram: "https://instagram.com/kaelith_co",
-    whatsapp: "https://wa.me/+91 8627829711",
+    email: "kaelith456@gmail.com",
+    phoneDisplay: "+91 86278 29711",
+    whatsappUrl: "https://wa.me/918627829711",
+    instagramHandle: "@kaelith_co",
+    instagramUrl: "https://instagram.com/kaelith_co",
+    responseTime: "Within 24 hours",
+    bookingNote: "Advance booking recommended",
   },
 
-  // ── SEO META ────────────────────────────────────────────────
-  seo: {
-  description: "Cinematic photography, color grading & visual storytelling by Kaelith. Visuals in Motion.",
-  keywords: "cinematic photography, video editing, color grading, visual storytelling, Kaelith"
-}
+  emailjs: {
+    publicKey: "o-Jsr0SowFEZ5BKe5",
+    serviceId: "service_t93s9o9",
+    templateId: "template_al2llai",
+  },
 
+  // ── 12 Original Portfolio Frames (with verified alt texts & captions) ───
+  portfolio: [
+    {
+      id: "work-1",
+      src: "assets/images/image1.webp",
+      caption: "Some stories don't speak. They move.",
+      alt: "Deep teal rippling river water surface texture",
+      category: "Nature",
+      categories: ["nature", "details"],
+    },
+    {
+      id: "work-2",
+      src: "assets/images/image2.webp",
+      caption: "Silence has a texture.",
+      alt: "Rain droplets clinging to window glass reflecting warm dusk lights",
+      category: "Details",
+      categories: ["details"],
+    },
+    {
+      id: "work-3",
+      src: "assets/images/image3.webp",
+      caption: "Blurred, but never lost.",
+      alt: "Architectural staircase lit from above with glowing slatted fluorescent lights",
+      category: "Architecture",
+      categories: ["architecture"],
+    },
+    {
+      id: "work-4",
+      src: "assets/images/image4.webp",
+      caption: "Faces carry untold timelines.",
+      alt: "Young woman in traditional Himachali shawl backlit by golden hour sun over mountains",
+      category: "Portrait",
+      categories: ["portrait"],
+      portrait: true,
+    },
+    {
+      id: "work-5",
+      src: "assets/images/image5.webp",
+      caption: "Every frame remembers.",
+      alt: "Front close-up of a white adventure motorcycle headlight with HP 66 Kullu plate",
+      category: "Details",
+      categories: ["details"],
+    },
+    {
+      id: "work-6",
+      src: "assets/images/image6.webp",
+      caption: "Nature doesn't rush.",
+      alt: "Single crimson red flower framed by green foliage in soft natural light",
+      category: "Nature",
+      categories: ["nature", "details"],
+    },
+    {
+      id: "work-8",
+      src: "assets/images/image8.webp",
+      caption: "Light bends. So do moments.",
+      alt: "Multi-story modern building atrium with a cool teal-lit glass elevator shaft",
+      category: "Architecture",
+      categories: ["architecture"],
+    },
+    {
+      id: "work-9",
+      src: "assets/images/image9.webp",
+      caption: "Between light and silence.",
+      alt: "Billowing white cumulus clouds drifting across a deep blue sky framed by treetops",
+      category: "Nature",
+      categories: ["nature"],
+    },
+    {
+      id: "work-10",
+      src: "assets/images/image10.webp",
+      caption: "Some heights feel empty.",
+      alt: "Misty Himalayan mountain ridges at dusk with a lone paraglider gliding across the sky",
+      category: "Nature",
+      categories: ["nature"],
+    },
+    {
+      id: "work-7",
+      src: "assets/images/image7.webp",
+      caption: "Stillness hides motion.",
+      alt: "Tibetan-style Buddhist monastery illuminated by warm golden sunset flare",
+      category: "Architecture",
+      categories: ["architecture"],
+      wide: true,
+    },
+    {
+      id: "work-11",
+      src: "assets/images/image11.webp",
+      caption: "Focus isn't always sharp.",
+      alt: "Solitary bird perched on bare tree branches against misty blue mountain silhouettes",
+      category: "Animal",
+      categories: ["animal", "nature"],
+    },
+    {
+      id: "work-12",
+      src: "assets/images/image12.webp",
+      caption: "Stillness can be loud.",
+      alt: "Monochrome black-and-white mountain river flowing past dark rocks with birds soaring above peaks",
+      category: "Nature",
+      categories: ["nature"],
+      aboutFeature: true,
+    },
+  ],
+
+  // ── Gallery Categories (clean lowercase IDs — fixes old mismatch bug) ────
+  galleryCategories: [
+    { id: "all", label: "All" },
+    { id: "new", label: "New Series" },
+    { id: "nature", label: "Nature" },
+    { id: "animal", label: "Animal" },
+    { id: "portrait", label: "Portrait" },
+    { id: "architecture", label: "Architecture" },
+    { id: "details", label: "Details" },
+  ],
+
+  // ── Lead Uncaptioned Study from Uploaded Files (DSC_0112_(1)) ────────────
+  featuredStudy: {
+    id: "study-boat-clean",
+    src: "assets/gallery/moored-boat-stillness.webp",
+    caption: "Quiet moored boat at dusk (uncaptioned master plate).",
+    alt: "Moored canopy boat resting beside a rope pier on calm pale water under warm rim light",
+    label: "New Series · Lead Plate",
+    categories: ["new", "nature"],
+  },
+
+  // ── 7 New Poetic 4:5 Frames Added to Gallery Archive ─────────────────────
+  newGallerySeries: [
+    {
+      id: "new-boat",
+      src: "assets/gallery/moored-boat-slow-time.webp",
+      caption: "I wish time would slow down here.",
+      alt: "Moored canopy boat beside a wooden dock on still misty water with soft sunset rim light",
+      category: "Nature",
+      categories: ["new", "nature"],
+      isNew: true,
+    },
+    {
+      id: "new-ripple",
+      src: "assets/gallery/water-ripple-silence.webp",
+      caption: "Somewhere between silence and stillness.",
+      alt: "Single water droplet rising from concentric ripples across calm dusk-toned water",
+      category: "Nature",
+      categories: ["new", "nature"],
+      isNew: true,
+    },
+    {
+      id: "new-cat",
+      src: "assets/gallery/sleeping-cat-quietly.webp",
+      caption: "Some things simply exist, quietly.",
+      alt: "Black-and-white cat resting peacefully behind sunlit green botanical stems",
+      category: "Animal",
+      categories: ["new", "animal"],
+      isNew: true,
+    },
+    {
+      id: "new-kitten",
+      src: "assets/gallery/kitten-world-anew.webp",
+      caption: "And in seeing the world anew.",
+      alt: "Close-up portrait of a tabby-and-white kitten with golden-green eyes in warm directional light",
+      category: "Animal",
+      categories: ["new", "animal"],
+      isNew: true,
+    },
+    {
+      id: "new-heron",
+      src: "assets/gallery/pond-heron-steps.webp",
+      caption: "Perhaps this is all we really need.",
+      alt: "Pond heron standing on warm stone steps overlooking shimmering emerald-green ripples",
+      category: "Animal",
+      categories: ["new", "animal"],
+      isNew: true,
+    },
+    {
+      id: "new-egret",
+      src: "assets/gallery/egret-rusted-jetty.webp",
+      caption: "A little world of its own.",
+      alt: "Lone white egret perched at the corner of a weathered rust-orange iron jetty over deep teal water",
+      category: "Animal",
+      categories: ["new", "animal"],
+      isNew: true,
+    },
+    {
+      id: "new-squirrel",
+      src: "assets/gallery/palm-squirrel-rock.webp",
+      caption: "Life carries on in the smallest corners.",
+      alt: "Indian palm squirrel moving along a shadowed ledge inside textured terracotta-red rock",
+      category: "Animal",
+      categories: ["new", "animal"],
+      isNew: true,
+    },
+  ],
 };
