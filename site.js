@@ -621,7 +621,7 @@
         navWrap.setAttribute('aria-label', 'More stories');
 
         const prevLink = document.createElement('a');
-        prevLink.href = `journal.html?post=${encodeURIComponent(prev.slug)}`;
+        prevLink.href = `journal/${prev.slug}.html`;
         prevLink.className = 'journal-nav-post';
         prevLink.innerHTML = `<span>← Previous Story</span><strong>${prev.title}</strong>`;
         prevLink.addEventListener('click', e => {
@@ -630,7 +630,7 @@
         });
 
         const nextLink = document.createElement('a');
-        nextLink.href = `journal.html?post=${encodeURIComponent(next.slug)}`;
+        nextLink.href = `journal/${next.slug}.html`;
         nextLink.className = 'journal-nav-post journal-nav-post--next';
         nextLink.innerHTML = `<span>Next Story →</span><strong>${next.title}</strong>`;
         nextLink.addEventListener('click', e => {
@@ -673,7 +673,7 @@
       const card = document.createElement('article');
       card.className = 'journal-featured';
       const media = document.createElement('a');
-      media.href = `journal.html?post=${encodeURIComponent(featured.slug)}`;
+      media.href = `journal/${featured.slug}.html`;
       media.className = 'journal-featured__media';
       media.setAttribute('aria-label', `Read featured story: ${featured.title}`);
       media.innerHTML = `<img src="${featured.cover}" alt="${featured.coverAlt || featured.title}" fetchpriority="high" />`;
@@ -694,7 +694,7 @@
       sub.className = 'journal-featured__subtitle';
       sub.textContent = featured.subtitle;
       const readBtn = document.createElement('a');
-      readBtn.href = `journal.html?post=${encodeURIComponent(featured.slug)}`;
+      readBtn.href = `journal/${featured.slug}.html`;
       readBtn.className = 'btn btn--primary';
       readBtn.style.alignSelf = 'flex-start';
       readBtn.innerHTML = 'Read Story <span class="btn__arrow" aria-hidden="true">→</span>';
@@ -719,16 +719,12 @@
       card.className = 'journal-card';
       card.dataset.cat = post.category;
 
-      const linkHandler = e => {
-        e.preventDefault();
-        openPost(post.slug, true);
-      };
+      const linkHandler = null;
 
       const media = document.createElement('a');
-      media.href = `journal.html?post=${encodeURIComponent(post.slug)}`;
+      media.href = `journal/${post.slug}.html`;
       media.className = 'journal-card__media';
       media.innerHTML = `<img src="${post.cover}" alt="${post.coverAlt || post.title}" loading="lazy" decoding="async" />`;
-      media.addEventListener('click', linkHandler);
 
       const body = document.createElement('div');
       body.className = 'journal-card__body';
@@ -736,8 +732,7 @@
       tag.className = 'journal-meta';
       tag.textContent = post.categoryLabel;
       const titleLink = document.createElement('a');
-      titleLink.href = `journal.html?post=${encodeURIComponent(post.slug)}`;
-      titleLink.addEventListener('click', linkHandler);
+      titleLink.href = `journal/${post.slug}.html`;
       const h3 = document.createElement('h3');
       h3.className = 'journal-card__title';
       h3.textContent = post.title;
@@ -751,10 +746,9 @@
       const dateSpan = document.createElement('span');
       dateSpan.textContent = post.readTime;
       const readLink = document.createElement('a');
-      readLink.href = `journal.html?post=${encodeURIComponent(post.slug)}`;
+      readLink.href = `journal/${post.slug}.html`;
       readLink.className = 'journal-card__read';
       readLink.textContent = 'Read →';
-      readLink.addEventListener('click', linkHandler);
       footer.appendChild(dateSpan);
       footer.appendChild(readLink);
 
