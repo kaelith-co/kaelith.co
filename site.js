@@ -706,7 +706,9 @@
     }
 
     // Render all stories grid
-    const cardEls = posts.map(post => {
+    const cardEls = journalGrid && journalGrid.querySelector('.journal-card')
+      ? Array.from(journalGrid.querySelectorAll('.journal-card'))
+      : posts.map(post => {
       const card = document.createElement('article');
       card.className = 'journal-card';
       card.dataset.cat = post.category;
