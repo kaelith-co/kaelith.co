@@ -2600,3 +2600,9 @@ body.nav-open .nav__toggle-bar:nth-child(3) {
 }
 /* No italic styling anywhere: keep headings and photo captions upright. */
 em,i,.hero__title em,.section-title em,.page-hero__title em,.work__caption,.gitem__caption,.lightbox__caption{font-style:normal!important}
+
+.nav:not(.nav--solid){background:rgba(255,255,255,.97);border-bottom-color:var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav:not(.nav--solid) .nav__logo{color:var(--ink)}
+.nav:not(.nav--solid) .nav__logo span{color:var(--gold-ink)}
+.nav:not(.nav--solid) .nav__toggle{border-color:rgba(0,0,0,.2)}
+.nav:not(.nav--solid) .nav__toggle-bar{background:var(--ink)}
