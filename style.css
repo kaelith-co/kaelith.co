@@ -2662,3 +2662,157 @@ em,i,.hero__title em,.section-title em,.page-hero__title em,.work__caption,.gite
 .nav__links a:hover,.nav__links a[aria-current="page"]{color:var(--ink)}
 .nav-drawer__links a span{display:none}
 @media(max-width:760px){.home-intro__inner{grid-template-columns:1fr;gap:1.1rem}.home-intro .section-label{grid-column:auto}.work-index__grid{grid-template-columns:1fr}.work-index__footer{align-items:flex-start;flex-direction:column}}
+
+
+/* ── Kaelith neutral refresh: compact glass navigation ─────────────────── */
+:root {
+  --gold: #dce2e8;
+  --gold-light: #f4f6f8;
+  --gold-ink: #56616d;
+  --gold-rule: rgba(86, 97, 109, 0.22);
+  --gold-rule-d: rgba(244, 246, 248, 0.24);
+}
+
+.nav {
+  background: rgba(20, 22, 25, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-color: rgba(255,255,255,0.12);
+}
+.nav.scrolled,
+.nav--solid {
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border-bottom-color: rgba(30,35,42,0.10);
+  box-shadow: 0 8px 28px rgba(18,24,32,0.07);
+}
+.nav__logo span { color: #aab4bf; }
+.nav--solid .nav__logo span,
+.nav.scrolled .nav__logo span { color: #65717d; }
+
+.nav__toggle {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,0.42);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.nav.scrolled .nav__toggle,
+.nav--solid .nav__toggle,
+body.nav-open .nav__toggle {
+  border-color: rgba(28,34,40,0.18);
+  background: rgba(255,255,255,0.62);
+}
+
+/* The menu is a compact panel, not a full-screen sheet. */
+.nav-drawer {
+  inset: calc(var(--nav-h) + 32px) var(--pad-x) auto auto;
+  width: min(460px, calc(100vw - 2 * var(--pad-x)));
+  max-height: calc(100svh - var(--nav-h) - 64px);
+  overflow-y: auto;
+  justify-content: flex-start;
+  gap: 1.2rem;
+  padding: 1.35rem 1.5rem 1.15rem;
+  border: 1px solid rgba(35,42,50,0.12);
+  border-radius: 14px;
+  background: rgba(250,251,252,0.91);
+  color: #171a1e;
+  box-shadow: 0 22px 70px rgba(15,20,28,0.18);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  transform: translateY(-8px) scale(0.985);
+  transform-origin: top right;
+}
+.nav-drawer.open { transform: translateY(0) scale(1); }
+.nav-drawer__links {
+  gap: 0;
+  margin: 0;
+}
+.nav-drawer__links a {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.2;
+  padding: 0.62rem 0.15rem;
+  color: #171a1e;
+  border-bottom: 1px solid rgba(30,38,46,0.11);
+}
+.nav-drawer__links a:hover,
+.nav-drawer__links a[aria-current="page"] {
+  color: #65717d;
+  padding-left: 0.35rem;
+}
+.nav-drawer__meta {
+  gap: 0.55rem 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(30,38,46,0.12);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: #56616d;
+}
+.nav-drawer__meta a { overflow-wrap: anywhere; }
+.nav-backdrop {
+  background: rgba(12,16,21,0.18);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* More deliberate, readable hero typography. */
+.hero__content {
+  width: min(100%, 920px);
+  align-items: flex-start;
+  text-align: left;
+  gap: 1.15rem;
+}
+.hero__title {
+  font-size: clamp(3.7rem, 10vw, 8.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 400;
+  max-width: 9ch;
+}
+.hero__rule {
+  width: 54px;
+  background: rgba(255,255,255,0.72);
+}
+.hero__subtitle {
+  max-width: 36rem;
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  line-height: 1.65;
+  letter-spacing: 0.015em;
+  text-transform: none;
+  font-weight: 400;
+  color: rgba(255,255,255,0.94);
+}
+.hero .btn--primary {
+  background: #f5f6f7;
+  border-color: #f5f6f7;
+  color: #171a1e;
+}
+.hero .btn--primary:hover {
+  background: #dce2e8;
+  border-color: #dce2e8;
+}
+.hero .btn--ghost-light {
+  background: rgba(18,22,27,0.24);
+  border-color: rgba(255,255,255,0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (max-width: 600px) {
+  .nav-drawer {
+    inset: calc(var(--nav-h) + 32px) 0.75rem auto auto;
+    width: calc(100vw - 1.5rem);
+    max-height: calc(100svh - var(--nav-h) - 58px);
+    padding: 1rem 1.15rem 0.9rem;
+  }
+  .nav-drawer__links a { font-size: 1.35rem; padding-block: 0.58rem; }
+  .nav-drawer__meta { font-size: 0.61rem; }
+  .hero__content { align-items: flex-start; }
+  .hero__title { font-size: clamp(3.3rem, 15vw, 5.5rem); }
+  .hero__subtitle { max-width: 29rem; }
+}
