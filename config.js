@@ -28,15 +28,7 @@ window.KAELITH = {
 
   // ── 12 Original Portfolio Frames (with verified alt texts & captions) ───
   portfolio: [
-    {
-      id: "work-1",
-      src: "assets/images/image1.webp",
-      caption: "Some stories don't speak. They move.",
-      alt: "Deep teal rippling river water surface texture",
-      category: "Nature",
-      categories: ["nature", "details"],
-    },
-    {
+{
       id: "work-2",
       src: "assets/images/image2.webp",
       caption: "Silence has a texture.",
@@ -331,13 +323,7 @@ window.KAELITH = {
           type: "p",
           text: "Cinematic depth lives in the transitions — how a bright feather rolls gently into light grey instead of clipping to harsh white, or how a shadow holds texture instead of collapsing into flat black. Keeping highlights soft and preserving a whisper of detail in the darks is what gives a digital file the calm feel of film.",
         },
-        {
-          type: "image",
-          src: "assets/images/image1.webp",
-          alt: "Deep teal rippling river water surface texture",
-          caption: "Single-hue texture study: subtle luminance contrast carries the mood without competing colors.",
-        },
-        {
+{
           type: "note",
           title: "Grading Habit · The 24-Hour Check",
           text: "Finish your grade, step away, and look at the image again the next morning with fresh eyes. Most edits benefit from dialing opacity or saturation back by 15–25%.",
