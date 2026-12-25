@@ -25,6 +25,7 @@
   // ── 3. Accessible Mobile Navigation Drawer ─────────────────────────────
   const navToggle = document.getElementById('navToggle');
   const navDrawer = document.getElementById('navDrawer');
+  const navBackdrop = document.getElementById('navBackdrop');
 
   function setDrawerOpen(open) {
     if (!navToggle || !navDrawer) return;
@@ -32,6 +33,7 @@
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     navDrawer.classList.toggle('open', open);
     navDrawer.setAttribute('aria-hidden', String(!open));
+    if (navBackdrop) { navBackdrop.classList.toggle('open', open); navBackdrop.setAttribute('aria-hidden', String(!open)); }
     document.body.classList.toggle('nav-open', open);
     if (open) {
       const firstLink = navDrawer.querySelector('a');
@@ -40,6 +42,7 @@
   }
 
   if (navToggle && navDrawer) {
+    if (navBackdrop) navBackdrop.addEventListener('click', () => setDrawerOpen(false));
     navToggle.addEventListener('click', () => {
       const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
       setDrawerOpen(!isOpen);
