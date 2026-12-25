@@ -22,6 +22,78 @@
     window.addEventListener('scroll', syncNav, { passive: true });
   }
 
+  // ── Desktop navigation: persistent sliding active-page indicator ──────
+  if (nav) {
+    const linkList = nav.querySelector('.nav__links');
+    if (linkList) {
+      const links = Array.from(linkList.querySelectorAll('a[href]'));
+      const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+      let activeLink = links.find(link => {
+        const target = new URL(link.href, window.location.href).pathname.split('/').pop() || 'index.html';
+        return target === currentPath;
+      });
+      links.forEach(link => {
+        const target = new URL(link.href, window.location.href).pathname.split('/').pop() || 'index.html';
+        const isCurrent = target === currentPath;
+        if (isCurrent) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+        link.classList.toggle('active', isCurrent);
+      });
+
+      if (activeLink && window.innerWidth > 920) {
+        const indicator = document.createElement('span');
+        indicator.className = 'nav__indicator';
+        indicator.setAttribute('aria-hidden', 'true');
+        linkList.appendChild(indicator);
+
+        const positionIndicator = (link, animate = true) => {
+          const listRect = linkList.getBoundingClientRect();
+          const linkRect = link.getBoundingClientRect();
+          indicator.style.width = linkRect.width + 'px';
+          indicator.style.transform = 'translateX(' + (linkRect.left - listRect.left) + 'px)';
+          indicator.style.opacity = '1';
+          if (!animate) indicator.style.transition = 'none';
+          else indicator.style.removeProperty('transition');
+        };
+
+        let origin = null;
+        try {
+          origin = JSON.parse(sessionStorage.getItem('kaelith-nav-origin') || 'null');
+          sessionStorage.removeItem('kaelith-nav-origin');
+        } catch (_) {}
+
+        if (origin && Number.isFinite(origin.left) && Number.isFinite(origin.width)) {
+          indicator.style.transition = 'none';
+          indicator.style.width = origin.width + 'px';
+          indicator.style.transform = 'translateX(' + origin.left + 'px)';
+          indicator.style.opacity = '1';
+          requestAnimationFrame(() => requestAnimationFrame(() => positionIndicator(activeLink, true)));
+        } else {
+          positionIndicator(activeLink, false);
+          requestAnimationFrame(() => indicator.style.removeProperty('transition'));
+        }
+
+        links.forEach(link => {
+          link.addEventListener('click', () => {
+            const listRect = linkList.getBoundingClientRect();
+            const rect = link.getBoundingClientRect();
+            try {
+              sessionStorage.setItem('kaelith-nav-origin', JSON.stringify({
+                left: rect.left - listRect.left,
+                width: rect.width
+              }));
+            } catch (_) {}
+          });
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 920) positionIndicator(activeLink, false);
+          else indicator.style.opacity = '0';
+        }, { passive: true });
+      }
+    }
+  }
+
   // ── Home hero slideshow (curated, local assets only) ─────────────────
   const heroSlides = Array.from(document.querySelectorAll('.hero__slide'));
   if (heroSlides.length > 1) {
