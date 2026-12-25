@@ -34,7 +34,7 @@
         return target === currentPath;
       });
       links.forEach(link => {
-        const target = new URL(link.href, window.location.href).pathname.split('/').pop() || '/kaelith.co/';
+        const target = pageKey(new URL(link.href, window.location.href).pathname);
         const isCurrent = target === currentPath;
         if (isCurrent) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
