@@ -208,15 +208,6 @@ window.KAELITH = {
       isNew: true,
     },
     {
-      id: "sky-among-giants",
-      src: "assets/gallery/among-giants.webp",
-      caption: "Even the smallest silhouette belongs here.",
-      alt: "A lone bird crossing a vast blue sky above towering white clouds",
-      category: "Animal",
-      categories: ["new","animal","nature"],
-      isNew: true,
-    },
-    {
       id: "sky-among-clouds",
       src: "assets/gallery/among-the-clouds.webp",
       caption: "A little further from the noise.",
