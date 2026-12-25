@@ -80,7 +80,7 @@
       <div class="nav__inner">
         <a href="index.html" class="nav__logo" aria-label="Kaelith home">Kaelith<span>.</span></a>
 
-        <ul class="nav__links"><li><a href="index.html">Home</a></li><li><a href="index.html#work">Work</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="films.html">Films</a></li><li><a href="films.html">Films</a></li><li><a href="journal.html">Journal</a></li><li><a href="query.html" class="nav__cta">Enquiry</a></li></ul>
+        <ul class="nav__links"><li><a href="index.html">Home</a></li><li><a href="index.html#work">Work</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="films.html">Films</a></li><li><a href="journal.html">Journal</a></li><li><a href="query.html" class="nav__cta">Enquiry</a></li></ul>
 
         <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
           <span class="nav__toggle-bar"></span>
@@ -113,12 +113,16 @@
   <main id="main-content">
 
     <!-- ── HERO ─────────────────────────────────────────────────────────── -->
-    <section class="hero on-dark" id="hero" aria-label="Introduction">
-      <img src="assets/images/image10.webp" alt="Misty Himalayan mountain ridges at dusk with a lone paraglider gliding across the sky" class="hero__bg" width="2000" height="1500" fetchpriority="high" />
+    <section class="hero on-dark" id="hero" aria-label="Kaelith — Visuals in Motion">
+      <div class="hero__slideshow" aria-hidden="true">
+        <img src="assets/images/image10.webp" alt="" class="hero__bg hero__slide is-active" width="2000" height="1500" fetchpriority="high" decoding="async" />
+        <img src="assets/images/image7.webp" alt="" class="hero__bg hero__slide" width="2000" height="1500" decoding="async" />
+        <img src="assets/images/image4.webp" alt="" class="hero__bg hero__slide" width="2000" height="1500" decoding="async" />
+        <img src="assets/images/image12.webp" alt="" class="hero__bg hero__slide" width="2000" height="1500" decoding="async" />
+      </div>
       <div class="hero__scrim" aria-hidden="true"></div>
-
       <div class="hero__content">
-        <h1 class="hero__title">Stories in<br><em>Motion.</em></h1>
+        <h1 class="hero__title">Stories in<br>Motion.</h1>
         <div class="hero__rule" aria-hidden="true"></div>
         <p class="hero__subtitle">Visuals in Motion — from the Himalayas to everywhere.</p>
         <div class="hero__actions">
@@ -126,20 +130,9 @@
           <a href="query.html" class="btn btn--ghost-light">Book a Session</a>
         </div>
       </div>
-
     </section>
 
-    <section class="work home-selection" id="work" aria-labelledby="workHeading">
-      <div class="container">
-        <div class="work__grid home-selection__grid">
-          <button type="button" class="work__item work__item--portrait" data-lightbox-item data-src="assets/images/image4.webp" data-alt="Young woman in traditional Himachali shawl backlit by golden hour sun over mountains" data-caption="Faces carry untold timelines." data-label="Portrait"><img src="assets/images/image4.webp" alt="Young woman in traditional Himachali shawl backlit by golden hour sun over mountains" loading="lazy" decoding="async" /><div class="work__item__scrim" aria-hidden="true"></div><div class="work__meta"><span class="work__tag">Portrait</span><p class="work__caption">Faces carry untold timelines.</p></div></button>
-          <button type="button" class="work__item work__item--wide" data-lightbox-item data-src="assets/images/image7.webp" data-alt="Tibetan-style Buddhist monastery illuminated by warm golden sunset flare" data-caption="Stillness hides motion." data-label="Architecture"><img src="assets/images/image7.webp" alt="Tibetan-style Buddhist monastery illuminated by warm golden sunset flare" loading="lazy" decoding="async" /><div class="work__item__scrim" aria-hidden="true"></div><div class="work__meta"><span class="work__tag">Architecture</span><p class="work__caption">Stillness hides motion.</p></div></button>
-          <button type="button" class="work__item" data-lightbox-item data-src="assets/images/image10.webp" data-alt="Misty Himalayan mountain ridges at dusk with a lone paraglider gliding across the sky" data-caption="Some heights feel empty." data-label="Landscape"><img src="assets/images/image10.webp" alt="Misty Himalayan mountain ridges at dusk with a lone paraglider gliding across the sky" loading="lazy" decoding="async" /><div class="work__item__scrim" aria-hidden="true"></div><div class="work__meta"><span class="work__tag">Landscape</span><p class="work__caption">Some heights feel empty.</p></div></button>
-          <button type="button" class="work__item" data-lightbox-item data-src="assets/gallery/egret-rusted-jetty.webp" data-alt="Lone white egret perched on a weathered rust-orange iron jetty over deep teal water" data-caption="A quiet study in contrast." data-label="Wildlife"><img src="assets/gallery/egret-rusted-jetty.webp" alt="Lone white egret perched on a weathered rust-orange iron jetty over deep teal water" loading="lazy" decoding="async" /><div class="work__item__scrim" aria-hidden="true"></div><div class="work__meta"><span class="work__tag">Wildlife</span><p class="work__caption">A quiet study in contrast.</p></div></button>
-        </div>
-        <div class="work__footer home-selection__footer"><a href="gallery.html" class="text-link">View the full gallery <span class="btn__arrow" aria-hidden="true">→</span></a></div>
-      </div>
-    </section>
+    
   </main>
 
   <!-- ── LIGHTBOX ───────────────────────────────────────────────────────── -->
@@ -162,7 +155,7 @@
     <div class="container footer__inner">
       <a href="index.html" class="footer__brand">Kaelith<span>.</span></a>
       <ul class="footer__links">
-        <li><a href="#work">Work</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="gallery.html">Gallery</a></li>
