@@ -488,6 +488,14 @@
   if (journalIndexView && journalArticleView && window.KAELITH && Array.isArray(window.KAELITH.journalPosts)) {
     const cfg = window.KAELITH;
     const posts = cfg.journalPosts;
+
+    // Only allow simple, lowercase article slugs when building local URLs.
+    function journalPath(slug) {
+      if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+        return 'journal.html';
+      }
+      return `journal/${encodeURIComponent(slug)}.html`;
+    }
     const categories = cfg.journalCategories || [{ id: 'all', label: 'All Stories' }];
     const catLabels = Object.fromEntries(categories.map(c => [c.id, c.label]));
     const defaultTitle = document.title;
@@ -644,7 +652,7 @@
         navWrap.setAttribute('aria-label', 'More stories');
 
         const prevLink = document.createElement('a');
-        prevLink.href = `journal/${prev.slug}.html`;
+        prevLink.href = journalPath(prev.slug);
         prevLink.className = 'journal-nav-post';
         prevLink.innerHTML = `<span>← Previous Story</span><strong>${prev.title}</strong>`;
         prevLink.addEventListener('click', e => {
@@ -653,7 +661,7 @@
         });
 
         const nextLink = document.createElement('a');
-        nextLink.href = `journal/${next.slug}.html`;
+        nextLink.href = journalPath(next.slug);
         nextLink.className = 'journal-nav-post journal-nav-post--next';
         nextLink.innerHTML = `<span>Next Story →</span><strong>${next.title}</strong>`;
         nextLink.addEventListener('click', e => {
@@ -696,7 +704,7 @@
       const card = document.createElement('article');
       card.className = 'journal-featured';
       const media = document.createElement('a');
-      media.href = `journal/${featured.slug}.html`;
+      media.href = journalPath(featured.slug);
       media.className = 'journal-featured__media';
       media.setAttribute('aria-label', `Read featured story: ${featured.title}`);
       media.innerHTML = `<img src="${featured.cover}" alt="${featured.coverAlt || featured.title}" fetchpriority="high" />`;
@@ -713,7 +721,7 @@
       sub.className = 'journal-featured__subtitle';
       sub.textContent = featured.subtitle;
       const readBtn = document.createElement('a');
-      readBtn.href = `journal/${featured.slug}.html`;
+      readBtn.href = journalPath(featured.slug);
       readBtn.className = 'btn btn--primary';
       readBtn.style.alignSelf = 'flex-start';
       readBtn.innerHTML = 'Read Story <span class="btn__arrow" aria-hidden="true">→</span>';
@@ -739,7 +747,7 @@
       const linkHandler = null;
 
       const media = document.createElement('a');
-      media.href = `journal/${post.slug}.html`;
+      media.href = journalPath(post.slug);
       media.className = 'journal-card__media';
       media.innerHTML = `<img src="${post.cover}" alt="${post.coverAlt || post.title}" loading="lazy" decoding="async" />`;
 
@@ -749,7 +757,7 @@
       tag.className = 'journal-meta';
       tag.textContent = post.categoryLabel;
       const titleLink = document.createElement('a');
-      titleLink.href = `journal/${post.slug}.html`;
+      titleLink.href = journalPath(post.slug);
       const h3 = document.createElement('h3');
       h3.className = 'journal-card__title';
       h3.textContent = post.title;
@@ -763,7 +771,7 @@
       const dateSpan = document.createElement('span');
       dateSpan.textContent = post.readTime;
       const readLink = document.createElement('a');
-      readLink.href = `journal/${post.slug}.html`;
+      readLink.href = journalPath(post.slug);
       readLink.className = 'journal-card__read';
       readLink.textContent = 'Read →';
       footer.appendChild(dateSpan);
