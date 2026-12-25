@@ -22,6 +22,26 @@
     window.addEventListener('scroll', syncNav, { passive: true });
   }
 
+  // ── Home hero slideshow (curated, local assets only) ─────────────────
+  const heroSlides = Array.from(document.querySelectorAll('.hero__slide'));
+  if (heroSlides.length > 1) {
+    let activeSlide = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    heroSlides.forEach((slide, index) => {
+      if (index > 0) { slide.loading = 'eager'; slide.fetchPriority = 'low'; }
+      slide.addEventListener('error', () => slide.classList.add('slide-unavailable'), { once: true });
+    });
+    if (!reducedMotion) {
+      window.setInterval(() => {
+        if (document.hidden) return;
+        const current = heroSlides[activeSlide];
+        current.classList.remove('is-active');
+        activeSlide = (activeSlide + 1) % heroSlides.length;
+        heroSlides[activeSlide].classList.add('is-active');
+      }, 6200);
+    }
+  }
+
   // ── 3. Accessible Mobile Navigation Drawer ─────────────────────────────
   const navToggle = document.getElementById('navToggle');
   const navDrawer = document.getElementById('navDrawer');
