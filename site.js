@@ -677,10 +677,6 @@
       media.className = 'journal-featured__media';
       media.setAttribute('aria-label', `Read featured story: ${featured.title}`);
       media.innerHTML = `<img src="${featured.cover}" alt="${featured.coverAlt || featured.title}" fetchpriority="high" />`;
-      media.addEventListener('click', e => {
-        e.preventDefault();
-        openPost(featured.slug, true);
-      });
 
       const body = document.createElement('div');
       body.className = 'journal-featured__body';
@@ -698,10 +694,6 @@
       readBtn.className = 'btn btn--primary';
       readBtn.style.alignSelf = 'flex-start';
       readBtn.innerHTML = 'Read Story <span class="btn__arrow" aria-hidden="true">→</span>';
-      readBtn.addEventListener('click', e => {
-        e.preventDefault();
-        openPost(featured.slug, true);
-      });
 
       body.appendChild(label);
       body.appendChild(createMetaRow(featured));
