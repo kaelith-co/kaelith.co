@@ -235,6 +235,95 @@ window.KAELITH = {
 
   journalPosts: [
     {
+      slug: "beauty-in-being-small",
+      title: "There Is Beauty in Being Small: The Quiet Lives We Walk Past",
+      subtitle: "We spend most days chasing grand views and loud moments, while entire worlds unfold at our feet — unbothered, unhurried, and quietly extraordinary.",
+      category: "visual-notes",
+      categoryLabel: "Visual Notes",
+      date: "2026-12-25",
+      dateDisplay: "December 25, 2026",
+      readTime: "4 min read",
+      featured: true,
+      cover: "assets/gallery/kitten-beauty-small.webp",
+      coverAlt: "Close-up of a tabby-and-white kitten crouching in warm side light with a soft sun flare across its golden-green eyes",
+      frameNotes: {
+        series: "Small Lives Study",
+        mood: "Warm side light, quiet curiosity & stillness",
+        focus: "Eye-level perspective & overlooked moments",
+      },
+      content: [
+        {
+          type: "p",
+          text: "Most of us move through the world looking straight ahead — at destinations, screens, skylines, and whatever feels big enough to deserve a pause. Because of that, we step right past dozens of small, complete lives happening in the corners of every afternoon.",
+        },
+        {
+          type: "p",
+          text: "A stray kitten tucked between a stone wall and a ribbon of sunlight. A squirrel crossing terracotta rock like it owns the mountain. A monkey studying a single blade of grass as though nothing else in the valley exists. None of them are performing for us. That is exactly what makes them honest.",
+        },
+        {
+          type: "h2",
+          text: "Get down to their eye level",
+        },
+        {
+          type: "p",
+          text: "From standing height, small creatures look distant — easy to dismiss as background detail. The moment you kneel down and place your lens at their height, the hierarchy flips. A dusty patch of ground becomes a landscape. Tiny paws pressing into earth look deliberate and strong. A fleeting glance carries the weight of a portrait.",
+        },
+        {
+          type: "image",
+          src: "assets/gallery/monkey-little-things.webp",
+          alt: "Monkey sitting in golden grass in front of blurred pink oleander flowers, reaching down gently toward a blade of grass",
+          caption: "Occupied with important little things — unbothered by the rush around it.",
+        },
+        {
+          type: "quote",
+          text: "Nothing is actually ordinary once you stay still long enough to watch it closely.",
+        },
+        {
+          type: "h2",
+          text: "Life keeps moving in the smallest corners",
+        },
+        {
+          type: "p",
+          text: "When you slow down for small lives, you notice how gently they inhabit the world. They don't wait for ideal weather or a dramatic backdrop. They exist right in the spaces we overlook — ledges, hedges, warm stones, and shadows beneath staircases.",
+        },
+        {
+          type: "image",
+          src: "assets/gallery/palm-squirrel-rock.webp",
+          alt: "Indian palm squirrel moving along a shadowed ledge inside textured terracotta-red rock",
+          caption: "Life carries on in the smallest corners.",
+        },
+        {
+          type: "p",
+          text: "Photographing them isn't about rare wildlife or expensive gear. It is simply a practice in attention: keeping your footsteps quiet, respecting their distance, and allowing a moment to belong to them before you press the shutter.",
+        },
+        {
+          type: "image",
+          src: "assets/gallery/sleeping-cat-quietly.webp",
+          alt: "Black-and-white cat resting peacefully behind sunlit green botanical stems",
+          caption: "Some things simply exist, quietly — asking for nothing except a little room to rest.",
+        },
+        {
+          type: "h2",
+          text: "A reminder to slow down",
+        },
+        {
+          type: "p",
+          text: "Every time I look back at these frames, I feel less rushed. They remind me that beauty doesn't always announce itself from a mountaintop. Sometimes it sits on the edge of a dark rock against a wide sky, completely at peace with being small.",
+        },
+        {
+          type: "image",
+          src: "assets/gallery/monkey-edge-of-things.webp",
+          alt: "Silhouette of a monkey perched calmly on a dark red rocky ledge against a bright open sky",
+          caption: "A visitor to the edge of things.",
+        },
+        {
+          type: "note",
+          title: "Field Note · See Smaller Today",
+          text: "On your next walk, skip the wide landscape for ten minutes. Look lower — beside walls, under leaves, near steps. Pick one small, living detail and photograph it from its own eye level.",
+        },
+      ],
+    },
+    {
       slug: "between-silence-and-stillness",
       title: "Between Silence & Stillness: Why Patience Makes the Frame",
       subtitle: "How waiting ten extra minutes at the water's edge turned an ordinary dusk scene into the lead plate of Quiet Studies.",
@@ -243,7 +332,7 @@ window.KAELITH = {
       date: "2026-12-24",
       dateDisplay: "December 24, 2026",
       readTime: "4 min read",
-      featured: true,
+      featured: false,
       cover: "assets/gallery/moored-boat-stillness.webp",
       coverAlt: "Moored canopy boat resting beside a rope pier on calm pale water under warm rim light",
       frameNotes: {
