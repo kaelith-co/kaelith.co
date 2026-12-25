@@ -27,7 +27,8 @@
     const linkList = nav.querySelector('.nav__links');
     if (linkList) {
       const links = Array.from(linkList.querySelectorAll('a[href]'));
-      const pageKey = pathname => { const clean = pathname.replace(/\/+$/, ''); const last = clean.split('/').pop() || ''; return (!last || last === 'kaelith.co') ? 'index' : last.replace(/\.html$/, ''); };\n      const currentPath = pageKey(window.location.pathname);
+      const pageKey = pathname => { const clean = pathname.replace(/\/+$/, ''); const last = clean.split('/').pop() || ''; return (!last || last === 'kaelith.co') ? 'index' : last.replace(/\.html$/, ''); };
+      const currentPath = pageKey(window.location.pathname);
       let activeLink = links.find(link => {
         const target = pageKey(new URL(link.href, window.location.href).pathname);
         return target === currentPath;
