@@ -2941,24 +2941,3 @@ body.nav-open .nav__toggle {
   .new-year-snow { display: none; }
   .offer-modal, .offer-modal__panel { transition: none !important; }
 }
-
-
-/* Interactive New Year snow collector */
-.snowman-builder{position:fixed;z-index:860;right:1.1rem;bottom:1.15rem;display:flex;align-items:center;gap:.55rem;min-height:46px;padding:.65rem 1rem;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(245,248,251,.88);color:#26313c;font:600 .72rem/1 var(--font-body);letter-spacing:.035em;box-shadow:0 8px 30px rgba(20,30,40,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:visible;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
-.snowman-builder:active{transform:scale(.96)}
-.snowman-builder__icon{font-size:1.05rem;color:#71869a;transition:transform .5s ease}
-.snowman-builder.is-gathering .snowman-builder__icon{transform:rotate(180deg) scale(1.2)}
-.snowman-builder__track{position:absolute;left:1rem;right:1rem;bottom:-4px;height:3px;border-radius:4px;background:rgba(91,115,137,.15);overflow:hidden}
-.snowman-builder__track i{display:block;width:var(--snow-progress,0%);height:100%;background:#91a9bd;transition:width .35s ease}
-.snowman-builder__pile{position:absolute;bottom:calc(100% - 3px);left:50%;width:var(--snow-pile-width,18px);height:var(--snow-pile-height,7px);border-radius:50% 50% 35% 35%;background:linear-gradient(#fff,#dce7ef);box-shadow:0 2px 8px rgba(120,145,165,.25);transform:translateX(-50%);opacity:.95;transition:width .35s ease,height .35s ease}
-.snowflake--gather{position:absolute;z-index:2;left:50%;top:-18px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;pointer-events:none;animation:snowGather .75s cubic-bezier(.2,.7,.25,1) var(--gather-delay) both}
-@keyframes snowGather{to{transform:translate(var(--gather-x),55px) scale(.25);opacity:0}}
-.snowman-builder__snowman{position:absolute;right:1.05rem;bottom:calc(100% - 2px);width:46px;height:0;opacity:0;transform:translateY(8px) scale(.7);transform-origin:bottom center;transition:height .4s ease,opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.snowman-builder.is-built .snowman-builder__snowman{height:66px;opacity:1;transform:translateY(0) scale(1)}
-.snowman-builder__snowman i,.snowman-builder__snowman b{position:absolute;left:50%;display:block;border-radius:50%;background:linear-gradient(135deg,#fff,#dce7ef);box-shadow:inset -3px -3px 5px rgba(115,140,160,.18),0 2px 5px rgba(30,45,60,.12);transform:translateX(-50%)}
-.snowman-builder__snowman i{bottom:0;width:34px;height:34px}
-.snowman-builder__snowman b{bottom:28px;width:24px;height:24px}
-.snowman-builder__snowman em{position:absolute;left:50%;bottom:42px;width:3px;height:3px;border-radius:50%;background:#27313a;box-shadow:7px 0 #27313a,3px 7px 0 -1px #c47a50;transform:translateX(-50%)}
-.snowman-builder.is-built .snowman-builder__pile{opacity:0}
-@media(max-width:600px){.snowman-builder{right:.8rem;bottom:.85rem;min-height:44px;font-size:.68rem}.snowman-builder__snowman{right:.8rem}}
-@media(prefers-reduced-motion:reduce){.snowman-builder,.snowman-builder *{transition:none!important;animation:none!important}}
