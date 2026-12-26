@@ -935,7 +935,8 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (snowLayer && !reduceMotion) {
     const fragment = document.createDocumentFragment();
-    for (let i = 0; i < 34; i++) {
+    const flakeCount = window.matchMedia('(max-width: 600px)').matches ? 12 : 24;
+    for (let i = 0; i < flakeCount; i++) {
       const flake = document.createElement('i');
       flake.className = 'snowflake';
       flake.style.setProperty('--snow-left', (Math.random() * 100).toFixed(2) + 'vw');
