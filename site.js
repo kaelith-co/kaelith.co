@@ -101,7 +101,7 @@
     let activeSlide = 0;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     heroSlides.forEach((slide, index) => {
-      if (index > 0) { slide.loading = 'eager'; slide.fetchPriority = 'low'; }
+      if (index > 0) { slide.loading = 'lazy'; slide.fetchPriority = 'low'; }
       slide.addEventListener('error', () => slide.classList.add('slide-unavailable'), { once: true });
     });
     if (!reducedMotion) {
@@ -914,4 +914,50 @@
       }
     });
   }
+
+  // New Year snowfall: lightweight CSS particles, homepage only.
+  const snowLayer = document.getElementById('newYearSnow');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (snowLayer && !reduceMotion) {
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < 28; i++) {
+      const flake = document.createElement('i');
+      flake.className = 'snowflake';
+      flake.style.setProperty('--snow-left', (Math.random() * 100).toFixed(2) + 'vw');
+      flake.style.setProperty('--snow-size', (2 + Math.random() * 3).toFixed(1) + 'px');
+      flake.style.setProperty('--snow-opacity', (.28 + Math.random() * .55).toFixed(2));
+      flake.style.setProperty('--snow-duration', (11 + Math.random() * 13).toFixed(1) + 's');
+      flake.style.setProperty('--snow-delay', (-Math.random() * 22).toFixed(1) + 's');
+      flake.style.setProperty('--snow-drift', ((Math.random() - .5) * 90).toFixed(0) + 'px');
+      fragment.appendChild(flake);
+    }
+    snowLayer.appendChild(fragment);
+  }
+
+  // 15% offer: delayed, dismissible, and shown at most once per day.
+  const offerModal = document.getElementById('offerModal');
+  if (offerModal) {
+    const offerKey = 'kaelith-offer-dismissed';
+    let alreadySeen = false;
+    try { alreadySeen = localStorage.getItem(offerKey) === new Date().toDateString(); } catch (_) {}
+    const closeOffer = () => {
+      offerModal.classList.remove('is-open');
+      offerModal.setAttribute('aria-hidden', 'true');
+      try { localStorage.setItem(offerKey, new Date().toDateString()); } catch (_) {}
+    };
+    offerModal.querySelectorAll('[data-offer-close]').forEach(button => button.addEventListener('click', closeOffer));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && offerModal.classList.contains('is-open')) closeOffer();
+    });
+    if (!alreadySeen && !reduceMotion) {
+      window.setTimeout(() => {
+        if (document.hidden || document.body.classList.contains('nav-open')) return;
+        offerModal.classList.add('is-open');
+        offerModal.setAttribute('aria-hidden', 'false');
+        const closeButton = offerModal.querySelector('.offer-modal__close');
+        if (closeButton) closeButton.focus({ preventScroll: true });
+      }, 9000);
+    }
+  }
+
 })();
