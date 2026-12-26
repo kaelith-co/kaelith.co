@@ -915,9 +915,8 @@
     });
   }
 
-  // New Year snowfall + tiny snowman-building interaction (homepage only).
+  // New Year snowfall: ambient decoration only, with no interactive button.
   const snowLayer = document.getElementById('newYearSnow');
-  const snowButton = document.getElementById('snowmanBuilder');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (snowLayer && !reduceMotion) {
     const fragment = document.createDocumentFragment();
@@ -933,46 +932,6 @@
       fragment.appendChild(flake);
     }
     snowLayer.appendChild(fragment);
-  }
-
-  if (snowButton && snowLayer && !reduceMotion) {
-    let snowLevel = 0;
-    const snowLabel = snowButton.querySelector('[data-snow-label]');
-    const snowPile = snowButton.querySelector('.snowman-builder__pile');
-    const snowman = snowButton.querySelector('.snowman-builder__snowman');
-    const gatherSnow = () => {
-      if (snowLevel >= 8) {
-        snowLevel = 0;
-        snowButton.classList.remove('is-built');
-        snowButton.style.setProperty('--snow-progress', '0%');
-        snowButton.style.setProperty('--snow-pile-width', '18px');
-        snowButton.style.setProperty('--snow-pile-height', '7px');
-        if (snowLabel) snowLabel.textContent = 'Build another snowman';
-        return;
-      }
-      snowLevel += 1;
-      snowButton.style.setProperty('--snow-progress', (snowLevel / 8 * 100) + '%');
-      snowButton.style.setProperty('--snow-pile-width', (18 + snowLevel * 2.2) + 'px');
-      snowButton.style.setProperty('--snow-pile-height', (7 + snowLevel * 1.1) + 'px');
-      snowButton.classList.add('is-gathering');
-      window.setTimeout(() => snowButton.classList.remove('is-gathering'), 520);
-      // A handful of flakes curve down and settle on the little snow tray.
-      for (let i = 0; i < 7; i++) {
-        const flake = document.createElement('i');
-        flake.className = 'snowflake snowflake--gather';
-        flake.style.setProperty('--gather-x', ((Math.random() - .5) * 150) + 'px');
-        flake.style.setProperty('--gather-delay', (Math.random() * 180) + 'ms');
-        snowButton.appendChild(flake);
-        window.setTimeout(() => flake.remove(), 850);
-      }
-      if (snowLevel === 8) {
-        snowButton.classList.add('is-built');
-        if (snowLabel) snowLabel.textContent = 'Snowman complete! Tap to build again';
-      } else if (snowLabel) {
-        snowLabel.textContent = 'Gathering snow · ' + snowLevel + '/8';
-      }
-    };
-    snowButton.addEventListener('click', gatherSnow);
   }
 
   // 15% offer: delayed, dismissible, and shown at most once per day.
