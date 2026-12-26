@@ -303,6 +303,21 @@
       ...cfg.portfolio,
     ];
 
+    // Keep the feature counters synced to the same source data as the gallery.
+    const newUploadCount = (cfg.featuredStudy ? 1 : 0) +
+      cfg.newGallerySeries.filter(item => item.isNew).length;
+    const archivePlateCount = archiveItems.length;
+    const categoryCount = cfg.galleryCategories.filter(category => category.id !== 'all').length;
+    const statValues = {
+      new: newUploadCount,
+      archive: archivePlateCount,
+      categories: categoryCount,
+    };
+    document.querySelectorAll('[data-gallery-stat]').forEach(stat => {
+      const value = statValues[stat.dataset.galleryStat];
+      if (Number.isFinite(value)) stat.textContent = String(value);
+    });
+
     // Bind featured uncaptioned master plate (8th uploaded photo)
     if (featureTrigger && cfg.featuredStudy) {
       featureTrigger.addEventListener('click', () => {
