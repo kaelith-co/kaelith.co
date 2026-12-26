@@ -2920,6 +2920,7 @@ body.nav-open .nav__toggle {
 .hero__content > *:nth-child(5) { animation-delay: .32s; }
 @keyframes kaelithRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 .new-year-snow { position: fixed; inset: 0; z-index: 850; overflow: hidden; pointer-events: none; contain: strict; }
+@media (max-width: 600px) { .snowflake { box-shadow: none; } }
 .snowflake { position: absolute; top: -12px; left: var(--snow-left); width: var(--snow-size); height: var(--snow-size); border-radius: 50%; background: rgba(255,255,255,.88); box-shadow: 0 0 7px rgba(255,255,255,.55); opacity: var(--snow-opacity); animation: snowFall var(--snow-duration) linear var(--snow-delay) infinite; will-change: transform; }
 @keyframes snowFall { to { transform: translate3d(var(--snow-drift), 110vh, 0); } }
 .offer-modal { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 1rem; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
