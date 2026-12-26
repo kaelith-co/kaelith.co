@@ -945,11 +945,15 @@
         snowLevel = 0;
         snowButton.classList.remove('is-built');
         snowButton.style.setProperty('--snow-progress', '0%');
+        snowButton.style.setProperty('--snow-pile-width', '18px');
+        snowButton.style.setProperty('--snow-pile-height', '7px');
         if (snowLabel) snowLabel.textContent = 'Build another snowman';
         return;
       }
       snowLevel += 1;
       snowButton.style.setProperty('--snow-progress', (snowLevel / 8 * 100) + '%');
+      snowButton.style.setProperty('--snow-pile-width', (18 + snowLevel * 2.2) + 'px');
+      snowButton.style.setProperty('--snow-pile-height', (7 + snowLevel * 1.1) + 'px');
       snowButton.classList.add('is-gathering');
       window.setTimeout(() => snowButton.classList.remove('is-gathering'), 520);
       // A handful of flakes curve down and settle on the little snow tray.
