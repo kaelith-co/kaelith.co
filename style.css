@@ -2950,7 +2950,7 @@ body.nav-open .nav__toggle {
 .snowman-builder.is-gathering .snowman-builder__icon{transform:rotate(180deg) scale(1.2)}
 .snowman-builder__track{position:absolute;left:1rem;right:1rem;bottom:-4px;height:3px;border-radius:4px;background:rgba(91,115,137,.15);overflow:hidden}
 .snowman-builder__track i{display:block;width:var(--snow-progress,0%);height:100%;background:#91a9bd;transition:width .35s ease}
-.snowman-builder__pile{position:absolute;bottom:calc(100% - 3px);left:50%;width:calc(18px + var(--snow-progress,0%) * .42);height:calc(7px + var(--snow-progress,0%) * .18);border-radius:50% 50% 35% 35%;background:linear-gradient(#fff,#dce7ef);box-shadow:0 2px 8px rgba(120,145,165,.25);transform:translateX(-50%);opacity:.95;transition:width .35s ease,height .35s ease}
+.snowman-builder__pile{position:absolute;bottom:calc(100% - 3px);left:50%;width:var(--snow-pile-width,18px);height:var(--snow-pile-height,7px);border-radius:50% 50% 35% 35%;background:linear-gradient(#fff,#dce7ef);box-shadow:0 2px 8px rgba(120,145,165,.25);transform:translateX(-50%);opacity:.95;transition:width .35s ease,height .35s ease}
 .snowflake--gather{position:absolute;z-index:2;left:50%;top:-18px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;pointer-events:none;animation:snowGather .75s cubic-bezier(.2,.7,.25,1) var(--gather-delay) both}
 @keyframes snowGather{to{transform:translate(var(--gather-x),55px) scale(.25);opacity:0}}
 .snowman-builder__snowman{position:absolute;right:1.05rem;bottom:calc(100% - 2px);width:46px;height:0;opacity:0;transform:translateY(8px) scale(.7);transform-origin:bottom center;transition:height .4s ease,opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
