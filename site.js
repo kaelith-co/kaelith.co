@@ -508,6 +508,13 @@
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      const honeypot = document.getElementById('q-website');
+      if (honeypot && honeypot.value.trim() !== '') {
+        statusEl.className = 'qstatus success';
+        statusEl.textContent = "Message sent. Thank you — I'll get back to you within 24 hours.";
+        form.reset();
+        return;
+      }
       const fields = ['q-name', 'q-email', 'q-service', 'q-message'];
       let firstInvalid = null;
       let allValid = true;
