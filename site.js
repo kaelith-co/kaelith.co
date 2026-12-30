@@ -95,24 +95,50 @@
     }
   }
 
-  // ── Home hero slideshow (curated, local assets only) ─────────────────
+  // ── Home hero slideshow: defer secondary images until after first paint ──
   const heroSlides = Array.from(document.querySelectorAll('.hero__slide'));
   if (heroSlides.length > 1) {
     let activeSlide = 0;
+    let slideshowTimer = null;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    heroSlides.forEach((slide, index) => {
-      if (index > 0) { slide.loading = 'lazy'; slide.fetchPriority = 'low'; }
-      slide.addEventListener('error', () => slide.classList.add('slide-unavailable'), { once: true });
+
+    const loadHeroSlide = slide => new Promise(resolve => {
+      if (!slide) return resolve(false);
+      if (slide.complete && slide.naturalWidth > 0) return resolve(true);
+      const source = slide.dataset.src;
+      if (!source) return resolve(slide.complete && slide.naturalWidth > 0);
+      slide.addEventListener('load', () => resolve(true), { once: true });
+      slide.addEventListener('error', () => {
+        slide.classList.add('slide-unavailable');
+        resolve(false);
+      }, { once: true });
+      slide.src = source;
+      delete slide.dataset.src;
     });
-    if (!reducedMotion) {
-      window.setInterval(() => {
-        if (document.hidden) return;
-        const current = heroSlides[activeSlide];
-        current.classList.remove('is-active');
-        activeSlide = (activeSlide + 1) % heroSlides.length;
-        heroSlides[activeSlide].classList.add('is-active');
+
+    const scheduleNextSlide = () => {
+      if (reducedMotion) return;
+      window.clearTimeout(slideshowTimer);
+      slideshowTimer = window.setTimeout(async () => {
+        if (document.hidden) return scheduleNextSlide();
+        const nextIndex = (activeSlide + 1) % heroSlides.length;
+        const nextSlide = heroSlides[nextIndex];
+        const loaded = await loadHeroSlide(nextSlide);
+        if (loaded) {
+          heroSlides[activeSlide].classList.remove('is-active');
+          activeSlide = nextIndex;
+          nextSlide.classList.add('is-active');
+        }
+        scheduleNextSlide();
       }, 6200);
-    }
+    };
+
+    // Keep the first hero image as the only eager image. Load the next frame
+    // after the page load so it cannot compete with the initial LCP resource.
+    window.addEventListener('load', () => {
+      window.setTimeout(() => loadHeroSlide(heroSlides[1]), 1200);
+      scheduleNextSlide();
+    }, { once: true });
   }
 
   // ── 3. Accessible Mobile Navigation Drawer ─────────────────────────────
