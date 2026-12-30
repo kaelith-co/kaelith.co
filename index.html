@@ -1,12 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-NR2QF3NJ');</script>
+  <!-- Google Tag Manager: load after the page's critical resources. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.addEventListener('load', function () {
+      var loadTagManager = function () {
+        if (window.__kaelithGtmLoaded) return;
+        window.__kaelithGtmLoaded = true;
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NR2QF3NJ';
+        document.head.appendChild(script);
+      };
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(loadTagManager, { timeout: 2500 });
+      } else {
+        window.setTimeout(loadTagManager, 1500);
+      }
+    }, { once: true });
+  </script>
   <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8" />
@@ -121,9 +135,9 @@
     <section class="hero on-dark" id="hero" aria-label="Kaelith — Visuals in Motion">
       <div class="hero__slideshow" aria-hidden="true">
         <img src="assets/images/image10.webp" alt="" class="hero__bg hero__slide is-active" width="2000" height="1500" fetchpriority="high" decoding="async" />
-        <img src="assets/gallery/himalayan-lake-light.webp" alt="" class="hero__bg hero__slide" width="2000" height="1500" loading="lazy" decoding="async" />
-        <img src="assets/images/image4.webp" alt="" class="hero__bg hero__slide" width="2000" height="1500" loading="lazy" fetchpriority="low" decoding="async" />
-        <img src="assets/images/image7.webp" alt="" class="hero__bg hero__slide" width="2000" height="1500" loading="lazy" fetchpriority="low" decoding="async" />
+        <img data-src="assets/gallery/himalayan-lake-light.webp" alt="" class="hero__bg hero__slide" width="2000" height="1500" loading="lazy" fetchpriority="low" decoding="async" />
+        <img data-src="assets/images/image4.webp" alt="" class="hero__bg hero__slide" width="2000" height="1500" loading="lazy" fetchpriority="low" decoding="async" />
+        <img data-src="assets/images/image7.webp" alt="" class="hero__bg hero__slide" width="2000" height="1500" loading="lazy" fetchpriority="low" decoding="async" />
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
       <div class="hero__content">
