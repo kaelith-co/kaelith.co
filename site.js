@@ -963,26 +963,6 @@
     });
   }
 
-  // New Year snowfall: ambient decoration only, with no interactive button.
-  const snowLayer = document.getElementById('newYearSnow');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (snowLayer && !reduceMotion) {
-    const fragment = document.createDocumentFragment();
-    const flakeCount = window.matchMedia('(max-width: 600px)').matches ? 12 : 24;
-    for (let i = 0; i < flakeCount; i++) {
-      const flake = document.createElement('i');
-      flake.className = 'snowflake';
-      flake.style.setProperty('--snow-left', (Math.random() * 100).toFixed(2) + 'vw');
-      flake.style.setProperty('--snow-size', (2 + Math.random() * 3).toFixed(1) + 'px');
-      flake.style.setProperty('--snow-opacity', (.28 + Math.random() * .55).toFixed(2));
-      flake.style.setProperty('--snow-duration', (11 + Math.random() * 13).toFixed(1) + 's');
-      flake.style.setProperty('--snow-delay', (-Math.random() * 22).toFixed(1) + 's');
-      flake.style.setProperty('--snow-drift', ((Math.random() - .5) * 90).toFixed(0) + 'px');
-      fragment.appendChild(flake);
-    }
-    snowLayer.appendChild(fragment);
-  }
-
   // 15% offer: delayed, dismissible, and shown at most once per day.
   const offerModal = document.getElementById('offerModal');
   if (offerModal) {
